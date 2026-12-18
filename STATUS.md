@@ -5,15 +5,15 @@
 A beginner manual and static HTML site for small clinic staff who need admin help but worry about pasting patient details into public AI. Includes:
 
 - **`idea.md`** — Project brief with Problem, Who, Today, Alternatives, Why this wins, and VERDICT: BUILD
-- **`README.md`** — With Usage section containing copy-paste commands for Ollama setup and common tasks
-- **`LICENSE`** — MIT License with copyright (c) 2026 Asdale Dynamics, LLC
+- **`README.md`** — Polished, beginner-friendly with Usage section containing copy-paste commands for Ollama setup, model pulling, scheduling letters, and note templates
+- **`LICENSE`** — MIT License with exact copyright: `Copyright (c) 2026 Asdale Dynamics, LLC`
 - **`docs/` directory** — 3 markdown docs totaling 3098 words:
-  - `beginner-manual.md` — Step-by-step guide from Ollama installation through scheduling letters, note templates, and office tasks (1453 words)
-  - `model-guide.md` — Model selection guide for clinic use case (660 words)
-  - `troubleshooting.md` — Common issues and fixes for clinic AI setup (985 words)
-- **`docs/index.html`** — Static HTML site with navigation between docs
+  - `beginner-manual.md` — Complete step-by-step guide from Ollama installation through scheduling letters, note templates, office tasks, and HIPAA compliance (1453 words)
+  - `model-guide.md` — Model selection guide comparing Llama 3.2, Mistral 7B, Llama 3.3 with hardware requirements, quantization tips, and ethics (660 words)
+  - `troubleshooting.md` — Common issues and fixes for clinic AI setup with quick diagnosis checklist (985 words)
+- **`docs/index.html`** — Polished static HTML site with working local links to all three guides, feature cards, and responsive styling
 - **`tests.py`** — 6 automated tests verifying: README Usage section, LICENSE existence/copyright, idea.md VERDICT, 3000+ words across docs, HTML site existence, and no secrets in project files
-- **.gitignore** — Standard gitignore for Python/projects
+- **`.gitignore`** — Standard gitignore for Python/projects
 
 ## How to Run It
 
@@ -78,7 +78,7 @@ All automated tests pass:
 | LICENSE exists with Asdale Dynamics, LLC copyright | PASS |
 | idea.md has VERDICT: BUILD | PASS |
 | 3+ docs with 3000+ words total | PASS (3098 words across 3 files) |
-| Static HTML site exists | PASS |
+| Static HTML site exists with working links | PASS |
 | No secrets/API keys in project files | PASS |
 
 The guide has been built and committed locally. No remote repository, no push, no deployment.

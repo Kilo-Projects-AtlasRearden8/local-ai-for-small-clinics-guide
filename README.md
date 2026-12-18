@@ -1,149 +1,127 @@
 # Local AI for Small Clinics Guide
 
-Beginner manual for small clinic staff who need admin help but worry about pasting patient details into public AI.
+> **A beginner-friendly manual for clinic staff who need admin help but worry about pasting patient details into public AI.**
 
-## Usage
+Run AI entirely offline with Ollama — step-by-step instructions for scheduling letters, note templates, and office tasks. Zero data leaves your clinic. No API keys. No subscriptions. Just free, local AI you control.
 
-Copy-paste these commands to get started:
+---
+
+## 🚀 Quick Start (Copy-Paste Commands)
+
+### Usage
 
 ```bash
-# Install Ollama
-brew install ollama    # macOS
+# 1. Install Ollama
+brew install ollama              # macOS
 # Download from https://ollama.ai/download  # Windows
 curl -fsSL https://ollama.ai/install.sh | sh  # Linux
 
-# Start the server
+# 2. Start the server
 ollama serve
 
-# Pull a model
+# 3. Pull a model (runs on 8GB RAM)
 ollama pull llama3.2
 
-# Run a scheduling letter
+# 4. Generate a scheduling letter
 ollama run llama3.2 <<'EOF'
-Please draft a friendly scheduling follow-up letter. Use [Patient Name] and [Clinic Name] as placeholders.
+Please draft a friendly scheduling follow-up letter. Use [Patient Name] and [Clinic Name] as placeholders. No real patient data.
+EOF
+
+# 5. Create a clinical note template
+ollama run llama3.2 <<'EOF'
+Create a clinical note template for a 30-minute routine physical exam. Include: vital signs, review of systems, assessment, plan. Use [Patient Name], [Date], [Provider Name] as placeholders.
 EOF
 ```
 
-## Table of Contents
+---
 
-1. [Why Local AI for Clinics](#why-local-ai-for-clinics)
-2. [Getting Started](#getting-started)
-3. [Ollama Setup](#ollama-setup)
-4. [Scheduling Letters](#scheduling-letters)
-5. [Note Templates](#note-templates)
-6. [Office Tasks](#office-tasks)
-7. [Privacy & HIPAA](#privacy--hipaa)
-8. [License](#license)
+## 📚 Documentation
 
-## Why Local AI for Clinics
+| Guide | Description |
+|-------|-------------|
+| [Beginner Manual](docs/beginner-manual.md) | Complete step-by-step: install Ollama, pull models, generate letters, create templates, handle office tasks, HIPAA compliance |
+| [Model Selection Guide](docs/model-guide.md) | Compare Llama 3.2, Mistral 7B, Llama 3.3 — hardware requirements, quantization, ethics |
+| [Troubleshooting Guide](docs/troubleshooting.md) | Fix: model won't start, slow generation, errors, permissions, network setups, maintenance |
 
-Small clinics cannot risk sending patient data to public AI services. This guide shows how to run AI entirely offline with Ollama on existing clinic hardware — no patient data ever leaves the building.
+**Or browse the [static HTML site](docs/index.html) in any browser.**
 
-- Zero data leaves the clinic
-- Free open-source models
-- Deployable on $50 Raspberry Pi
-- Full HIPAA compliance by design
-- Staff can be trained in 30 minutes
+---
 
-## Getting Started
+## Why Local AI for Clinics?
 
-### Prerequisites
+Small clinics face a unique problem: they need the productivity boost of AI, but **cannot risk sending patient information to services like ChatGPT or Claude**. A single accidental paste of a patient name or diagnosis into a public prompt can result in HIPAA violations costing $50,000+ per incident.
 
-- A Windows/macOS/Linux computer on the clinic network
-- 8GB RAM minimum (16GB recommended)
-- Internet access for initial Ollama download only
+This guide shows you how to run AI **entirely on your own hardware** with Ollama and open-source LLMs:
 
-### Install Ollama
+- ✅ **Zero data leaves the clinic** — all processing stays on-premises
+- ✅ **Free open-source models** — no subscriptions, no API keys
+- ✅ **Deployable on a $50 Raspberry Pi** — or your existing clinic server
+- ✅ **Full HIPAA compliance by design** — no data ever leaves the building
+- ✅ **Staff trained in 30 minutes** — no AI expertise required
 
-```bash
-# macOS
-brew install ollama
+---
 
-# Windows
-# Download from: https://ollama.ai/download
+## What You Can Do
 
-# Linux
-curl -fsSL https://ollama.ai/install.sh | sh
-```
+### 📋 Scheduling Letters
+Generate follow-up letters, appointment reminders, cancellation notices, and referral notes — all with placeholder tags like `[Patient Name]` and `[Clinic Name]`.
 
-### Pull a small medical-friendly model
+### 🩺 Note Templates
+Create clinical note structures for physical exams, check-ups, and visits with sections for vital signs, review of systems, assessment, and plan.
 
-```bash
-ollama pull llama3.2
-```
+### 📝 Office Tasks
+Draft staff memos, policy updates, patient emails, and other administrative communications without ever leaving your local network.
 
-## Ollama Setup
-
-Start the Ollama server:
-
-```bash
-ollama serve
-```
-
-Verify it's running:
-
-```bash
-ollama list
-```
-
-### Test your installation
-
-```bash
-ollama run llama3.2 "Hello, this is a test prompt."
-```
-
-## Scheduling Letters
-
-### Generate a patient scheduling follow-up letter
-
-```bash
-ollama run llama3.2 <<'EOF'
-Please draft a friendly scheduling follow-up letter for a patient who had a routine check-up on 2024-01-15 and needs a follow appointment in 2 weeks. Keep it warm and professional, no patient IDs or specific medical details. Just use placeholder like [Patient Name] and [Clinic Name].
-EOF
-```
-
-### Create a reusable prompt template
-
-Save this as `scheduling-prompt.txt`:
-
-```
-Write a friendly scheduling follow-up letter for a patient who recently had a clinic visit. Use [Patient Name] and [Clinic Name] as placeholders. No real patient data, no medical details. Keep it warm, professional, and under 200 words.
-```
-
-Use it:
-
-```bash
-ollama run llama3.2 < scheduling-prompt.txt
-```
-
-## Note Templates
-
-### Generate a clinical note template
-
-```bash
-ollama run llama3.2 <<'EOF'
-Create a clinical note template for a 30-minute routine physical exam. Include sections for: vital signs, review of systems, assessment, and plan. Use placeholder tags like [Patient Name], [Date], [Provider Name]. Do not include any real patient information.
-EOF
-```
-
-## Office Tasks
-
-### Draft a memo to staff about new scheduling procedure
-
-```bash
-ollama run llama3.2 <<'EOF'
-Write a brief memo to clinic staff about a new scheduling procedure starting next month. Keep it professional, friendly, and under 150 words. Use [Clinic Name] as the only placeholder.
-EOF
-```
+---
 
 ## Privacy & HIPAA
 
-- **Never** paste real patient names, DOBs, MRNs, or diagnoses into any AI prompt
-- All processing occurs on-premises with Ollama
-- No internet connection required after model download
-- Audit logs: everything stays on your clinic network
-- If using multiple models, keep them on the same secured network
+**The Golden Rule:** Never enter real patient data into any AI prompt (local or public):
+- Patient full name, DOB, MRN, SSN
+- Diagnosis codes (ICD-10)
+- Treatment details or medication names that identify the patient
+- Any other PHI (Protected Health Information)
+
+**What IS Safe:**
+- Generic templating language with `[Patient Name]` placeholders
+- Appointment reminder structures
+- Office memos about policy changes
+- Scheduling logic examples (no patient data)
+- Form templates with blank fields
+
+**Before every AI task, verify:**
+- [ ] No real patient data in the prompt
+- [ ] Only `[Patient Name]`, `[Date]`, `[Clinic Name]` placeholders used
+- [ ] Ollama server running on local network only
+- [ ] Model output reviewed before sending to patients
+- [ ] All output stays on clinic premises
+
+---
+
+## Hardware Requirements
+
+| Use Case | Minimum RAM | Recommended RAM | Model |
+|----------|-------------|-----------------|-------|
+| Light use (letters, templates) | 8 GB | 16 GB | Llama 3.2 (1B) |
+| Moderate use, multiple users | 16 GB | 32 GB | Mistral 7B |
+| Heavy, complex workflows | 32 GB+ | 64 GB+ | Llama 3.3 (70B) |
+
+*All models run via Ollama with 4-bit quantization (`q4_k_m`) for optimal speed/quality balance.*
+
+---
 
 ## License
 
 MIT License. Copyright (c) 2026 Asdale Dynamics, LLC.
+
+---
+
+## Credits
+
+Created by **Asdale Dynamics, LLC** — beginner-friendly AI education, books, guides, and practical tools.
+
+**Dylan Asdale**, RN → AI author & founder (Indiana, formed Oct 2026).  
+*The Massive AI Manual* and *dylanasdale.github.io* explain AI "like a friend would": plain English, step by step, never condescending.
+
+- 📖 [dylanasdale.github.io](https://dylanasdale.github.io)
+- 💻 [GitHub: AsdaleDynamics](https://github.com/AsdaleDynamics)
