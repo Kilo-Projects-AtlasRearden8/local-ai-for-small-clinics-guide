@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc 3.13" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>troubleshooting</title>
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    html {
+      color: #1a1a1a;
+      color: light-dark(#1a1a1a, #fdfdfd);
+      background-color: #fdfdfd;
+      background-color: light-dark(#fdfdfd, #1a1a1a);
+      color-scheme: light dark;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    @media print {
+      html {
+        color-scheme: light only;
+      }
+      html, body, pre, code {
+        background-color: transparent;
+      }
+      body, a, a:visited, blockquote {
+        color: black;
+      }
+      pre, code {
+        padding: 0;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a, a:visited {
+      color: inherit;
+    }
+    img {
+      max-width: 100%;
+    }
+    svg {
+      height: auto;
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid;
+      border-color: #e6e6e6;
+      border-color: light-dark(#e6e6e6, #4c4c4c);
+      color: #606060;
+      color: light-dark(#606060, #b6b6b6);
+    }
+    code {
+      white-space: pre-wrap;
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      border: none;
+      border-top: 1px solid currentColor;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid currentColor;
+      border-bottom: 1px solid currentColor;
+    }
+    th {
+      border-top: 1px solid currentColor;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    /* CSS for syntax highlighting */
+    html { -webkit-text-size-adjust: 100%; }
+    pre > code.sourceCode { white-space: pre; position: relative; }
+    pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+    pre > code.sourceCode > span:empty { height: 1.2em; }
+    .sourceCode { overflow: visible; }
+    code.sourceCode > span { color: inherit; text-decoration: inherit; }
+    div.sourceCode { margin: 1em 0; }
+    pre.sourceCode { margin: 0; }
+    @media screen {
+    div.sourceCode { overflow: auto; }
+    }
+    @media print {
+    pre > code.sourceCode { white-space: pre-wrap; }
+    pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+    }
+    pre.numberSource code
+      { counter-reset: source-line 0; }
+    pre.numberSource code > span
+      { position: relative; left: -4em; counter-increment: source-line; }
+    pre.numberSource code > span > a:first-child::before
+      { content: counter(source-line);
+        position: relative; left: -1em; text-align: right; vertical-align: baseline;
+        border: none; display: inline-block;
+        -webkit-touch-callout: none; -webkit-user-select: none;
+        -khtml-user-select: none; -moz-user-select: none;
+        -ms-user-select: none; user-select: none;
+        padding: 0 4px; width: 4em;
+        color: #aaaaaa;
+      }
+    pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa;  padding-left: 4px; }
+    div.sourceCode
+      {   }
+    @media screen {
+    pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+    }
+    code span.al { color: #ff0000; font-weight: bold; } /* Alert */
+    code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } /* Annotation */
+    code span.at { color: #7d9029; } /* Attribute */
+    code span.bn { color: #40a070; } /* BaseN */
+    code span.bu { color: #008000; } /* BuiltIn */
+    code span.cf { color: #007020; font-weight: bold; } /* ControlFlow */
+    code span.ch { color: #4070a0; } /* Char */
+    code span.cn { color: #880000; } /* Constant */
+    code span.co { color: #60a0b0; font-style: italic; } /* Comment */
+    code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } /* CommentVar */
+    code span.do { color: #ba2121; font-style: italic; } /* Documentation */
+    code span.dt { color: #902000; } /* DataType */
+    code span.dv { color: #40a070; } /* DecVal */
+    code span.er { color: #ff0000; font-weight: bold; } /* Error */
+    code span.ex { } /* Extension */
+    code span.fl { color: #40a070; } /* Float */
+    code span.fu { color: #06287e; } /* Function */
+    code span.im { color: #008000; font-weight: bold; } /* Import */
+    code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } /* Information */
+    code span.kw { color: #007020; font-weight: bold; } /* Keyword */
+    code span.op { color: #666666; } /* Operator */
+    code span.ot { color: #007020; } /* Other */
+    code span.pp { color: #bc7a00; } /* Preprocessor */
+    code span.sc { color: #4070a0; } /* SpecialChar */
+    code span.ss { color: #bb6688; } /* SpecialString */
+    code span.st { color: #4070a0; } /* String */
+    code span.va { color: #19177c; } /* Variable */
+    code span.vs { color: #4070a0; } /* VerbatimString */
+    code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warning */
+  </style>
+</head>
+<body>
+<h1 id="local-ai-for-small-clinics-troubleshooting-guide">Local AI for
+Small Clinics: Troubleshooting Guide</h1>
+<p>Even with the simplest tools, things sometimes don’t work as
+expected. This guide covers the most common issues clinic staff
+encounter when setting up and using local AI, with quick fixes you can
+try yourself.</p>
+<h2 id="model-wont-start">Model Won’t Start</h2>
+<h3 id="symptoms">Symptoms</h3>
+<ul>
+<li><code>ollama serve</code> starts but
+<code>ollama run llama3.2</code> hangs</li>
+<li>Error: “context length exceeded” or “memory error”</li>
+<li>Model appears in <code>ollama list</code> but won’t generate
+text</li>
+</ul>
+<h3 id="quick-fixes">Quick Fixes</h3>
+<ol type="1">
+<li><p><strong>Restart Ollama</strong></p>
+<div class="sourceCode" id="cb1"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Stop current server (Ctrl+C in the terminal)</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="co"># Restart</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="ex">ollama</span> serve</span></code></pre></div></li>
+<li><p><strong>Try a smaller quantization</strong></p>
+<div class="sourceCode" id="cb2"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Pull the q3 version instead</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="ex">ollama</span> pull llama3.2-q3_K_S</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a><span class="co"># Run the smaller model</span></span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a><span class="ex">ollama</span> run llama3.2-q3_K_S</span></code></pre></div></li>
+<li><p><strong>Check available RAM</strong></p>
+<div class="sourceCode" id="cb3"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="co"># On Linux/macOS</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="fu">free</span> <span class="at">-h</span></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a><span class="co"># Minimum for any model: 8GB</span></span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a><span class="co"># Recommended: 16GB+</span></span></code></pre></div></li>
+</ol>
+<h3 id="if-nothing-works">If Nothing Works</h3>
+<ul>
+<li>Reinstall Ollama: <code>brew reinstall ollama</code> (macOS) or
+download the latest from ollama.ai</li>
+<li>Check Docker is not interfering (Ollama uses similar port
+11434)</li>
+<li>Ensure no other process is using port 11434</li>
+</ul>
+<h2 id="slow-generation">Slow Generation</h2>
+<h3 id="symptoms-1">Symptoms</h3>
+<ul>
+<li>Model responds after 30+ seconds</li>
+<li>Stuttering or chunky text output</li>
+<li>High CPU usage making other apps slow</li>
+</ul>
+<h3 id="quick-fixes-1">Quick Fixes</h3>
+<ol type="1">
+<li><strong>Close other applications</strong> — LLMs are
+RAM-intensive</li>
+<li><strong>Use a more quantized model</strong> — <code>q3_K_S</code> vs
+<code>q5_K_M</code></li>
+<li><strong>Enable GPU if available</strong> — Ollama can use Apple
+Metal (Mac) or NVIDIA CUDA</li>
+</ol>
+<h3 id="on-macos-with-apple-silicon">On macOS with Apple Silicon</h3>
+<div class="sourceCode" id="cb4"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Ollama automatically uses Metal, no extra setup needed</span></span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="ex">ollama</span> serve</span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a><span class="co"># Check if using Metal</span></span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a><span class="ex">top</span> <span class="at">-o</span> cpu</span></code></pre></div>
+<h3 id="on-windowslinux-with-nvidia-gpu">On Windows/Linux with NVIDIA
+GPU</h3>
+<div class="sourceCode" id="cb5"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Install NVIDIA drivers first</span></span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="co"># Then Ollama will auto-detect CUDA</span></span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a><span class="ex">ollama</span> serve</span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a><span class="co"># Generation will use GPU automatically</span></span></code></pre></div>
+<h2 id="common-error-messages">Common Error Messages</h2>
+<h3 id="pull-failed-rpc-error-code-unknown-context-canceled">“pull
+failed: rpc error: code = Unknown = context canceled”</h3>
+<ul>
+<li><strong>Cause</strong>: Network interruption during download</li>
+<li><strong>Fix</strong>: Re-run <code>ollama pull llama3.2</code>. It
+resumes where it left off.</li>
+</ul>
+<h3 id="no-such-model-llama3.2">“no such model: llama3.2”</h3>
+<ul>
+<li><strong>Cause</strong>: Model not downloaded yet</li>
+<li><strong>Fix</strong>: <code>ollama pull llama3.2</code></li>
+</ul>
+<h3 id="context-length-exceeded">“context length exceeded”</h3>
+<ul>
+<li><strong>Cause</strong>: Prompt + output too long for the model’s
+context window</li>
+<li><strong>Fix</strong>: Shorten your prompt, or use a model with a
+larger context window</li>
+</ul>
+<h3 id="process-already-running">“process already running”</h3>
+<ul>
+<li><strong>Cause</strong>: Another <code>ollama serve</code> is already
+running</li>
+<li><strong>Fix</strong>: Ctrl+C the existing one, then start a new
+one</li>
+</ul>
+<h2 id="permission-errors">Permission Errors</h2>
+<h3 id="permission-denied-ollama-serve">“permission denied: ollama
+serve”</h3>
+<ul>
+<li><strong>Cause</strong>: Not running terminal as administrator/root
+(sometimes on Linux)</li>
+<li><strong>Fix</strong>: On Linux, prepend with <code>sudo</code>:
+<code>sudo ollama serve</code></li>
+<li><strong>Note</strong>: On macOS/Windows, this shouldn’t happen</li>
+</ul>
+<h3 id="permission-denied-writing-to-folder">“permission denied” writing
+to folder</h3>
+<ul>
+<li><strong>Cause</strong>: Ollama data folder not writable</li>
+<li><strong>Fix</strong>: Check your Ollama directory permissions.
+Default is <code>~/.ollama</code> on Linux/Mac.</li>
+</ul>
+<h2 id="model-output-seems-wrong">Model Output Seems Wrong</h2>
+<h3 id="symptoms-2">Symptoms</h3>
+<ul>
+<li>Text repeats itself</li>
+<li>Model ignores your placeholders</li>
+<li>Output is in an unexpected language</li>
+</ul>
+<h3 id="quick-fixes-2">Quick Fixes</h3>
+<ol type="1">
+<li><p><strong>Restart the model</strong></p>
+<div class="sourceCode" id="cb6"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="ex">ollama</span> stop llama3.2</span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a><span class="ex">ollama</span> run llama3.2</span></code></pre></div></li>
+<li><p><strong>Use English prompts only</strong> — Some models behave
+better with English-only input</p></li>
+<li><p><strong>Add explicit instructions</strong></p>
+<pre><code>Please respond in English. Use [Patient Name] as the only patient placeholder.</code></pre></li>
+<li><p><strong>Try a different quantization</strong></p>
+<div class="sourceCode" id="cb8"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="ex">ollama</span> pull llama3.2-q4_K_M</span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a><span class="ex">ollama</span> run llama3.2-q4_K_M</span></code></pre></div></li>
+</ol>
+<h2 id="network-and-multi-computer-setups">Network and Multi-Computer
+setups</h2>
+<h3 id="running-ollama-on-a-server-using-from-a-laptop">Running Ollama
+on a Server, Using from a Laptop</h3>
+<p>If your clinic has a dedicated server running Ollama:</p>
+<ol type="1">
+<li><p><strong>Find the server’s IP address</strong></p>
+<ul>
+<li>On the server: <code>ip addr</code> (Linux) or
+<code>ifconfig</code></li>
+<li>Or visit: whatismyipaddress.com on a browser on the server</li>
+</ul></li>
+<li><p><strong>Start Ollama with host binding</strong></p>
+<div class="sourceCode" id="cb9"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="co"># On the server machine</span></span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a><span class="ex">ollama</span> serve <span class="at">--host</span> 0.0.0.0</span></code></pre></div></li>
+<li><p><strong>From any other computer on the network</strong></p>
+<div class="sourceCode" id="cb10"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Set the OLLAMA_HOST environment variable</span></span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a><span class="bu">export</span> <span class="va">OLLAMA_HOST</span><span class="op">=</span>192.168.1.100:11434</span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a><span class="co"># Or just run prompts normally — Ollama may auto-detect</span></span>
+<span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a><span class="ex">ollama</span> run llama3.2 <span class="st">&quot;Your prompt here&quot;</span></span></code></pre></div></li>
+<li><p><strong>Firewall note</strong>: Ensure port 11434 is open on the
+server’s firewall for local network traffic only</p></li>
+</ol>
+<h3 id="same-network-limitations">Same-Network Limitations</h3>
+<ul>
+<li>Ollama is designed for <strong>local network</strong> use only</li>
+<li>Do NOT expose Ollama to the public internet</li>
+<li>All patient data stays within your clinic’s network</li>
+<li>Each clinic location should have its own Ollama instance</li>
+</ul>
+<h2 id="updating-and-maintaining-your-setup">Updating and Maintaining
+Your Setup</h2>
+<h3 id="adding-a-new-model">Adding a New Model</h3>
+<div class="sourceCode" id="cb11"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="ex">ollama</span> pull mistral</span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a><span class="ex">ollama</span> list</span>
+<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a><span class="ex">ollama</span> run mistral <span class="st">&quot;Your prompt here&quot;</span></span></code></pre></div>
+<h3 id="removing-a-model">Removing a Model</h3>
+<div class="sourceCode" id="cb12"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="ex">ollama</span> rm mistral</span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a><span class="co"># Removes the model from your system</span></span></code></pre></div>
+<h3 id="updating-ollama">Updating Ollama</h3>
+<div class="sourceCode" id="cb13"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="co"># macOS</span></span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a><span class="ex">brew</span> upgrade ollama</span>
+<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a><span class="co"># Windows</span></span>
+<span id="cb13-5"><a href="#cb13-5" aria-hidden="true" tabindex="-1"></a><span class="co"># Download and re-run the installer</span></span>
+<span id="cb13-6"><a href="#cb13-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-7"><a href="#cb13-7" aria-hidden="true" tabindex="-1"></a><span class="co"># Linux</span></span>
+<span id="cb13-8"><a href="#cb13-8" aria-hidden="true" tabindex="-1"></a><span class="ex">curl</span> <span class="at">-fsSL</span> https://ollama.ai/install.sh <span class="kw">|</span> <span class="fu">sh</span></span></code></pre></div>
+<h3 id="backing-up-your-models">Backing Up Your Models</h3>
+<p>Ollama stores models in <code>~/.ollama/models</code> on Linux/macOS.
+You can copy this folder to another machine with Ollama installed to
+transfer your models without re-downloading.</p>
+<hr />
+<h2 id="when-to-call-it-quits-and-try-another-approach">When to Call It
+Quits and Try Another Approach</h2>
+<p>Most issues resolve with the fixes above. But if you experience:</p>
+<ol type="1">
+<li><strong>Frequent crashes</strong> — Your hardware may not meet
+minimum requirements (8GB RAM absolute minimum)</li>
+<li><strong>Models won’t start after OS update</strong> — May need to
+reinstall Ollama</li>
+<li><strong>Security concerns</strong> — If you suspect your Ollama
+instance has been compromised, delete the model folder and
+reinstall</li>
+</ol>
+<h3 id="safe-uninstall">Safe Uninstall</h3>
+<div class="sourceCode" id="cb14"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Stop the server first (Ctrl+C)</span></span>
+<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a><span class="co"># Then remove</span></span>
+<span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a><span class="co"># macOS: rm -rf ~/.ollama</span></span>
+<span id="cb14-4"><a href="#cb14-4" aria-hidden="true" tabindex="-1"></a><span class="co"># Windows: Delete the Ollama folder from Program Files</span></span>
+<span id="cb14-5"><a href="#cb14-5" aria-hidden="true" tabindex="-1"></a><span class="co"># Linux: rm -rf ~/.ollama</span></span></code></pre></div>
+<hr />
+<h2 id="quick-diagnosis-checklist">Quick Diagnosis Checklist</h2>
+<p>When something isn’t working, run through this list:</p>
+<ul class="task-list">
+<li><label><input type="checkbox" /><code>ollama serve</code> is running
+(no errors in terminal)</label></li>
+<li><label><input type="checkbox" />Model is pulled:
+<code>ollama list</code> shows your model</label></li>
+<li><label><input type="checkbox" />RAM meets minimum (8GB, 16GB
+recommended)</label></li>
+<li><label><input type="checkbox" />Prompt uses only [Patient Name]
+placeholders, no real PHI</label></li>
+<li><label><input type="checkbox" />Firewall allows local port 11434
+traffic</label></li>
+<li><label><input type="checkbox" />Try
+<code>ollama run llama3.2 "Hello"</code> as a test</label></li>
+<li><label><input type="checkbox" />Restart: <code>Ctrl+C</code> then
+<code>ollama serve</code></label></li>
+</ul>
+<hr />
+<p><em>Copyright (c) 2026 Asdale Dynamics, LLC. For more resources,
+visit dylanasdale.github.io.</em></p>
+</body>
+</html>

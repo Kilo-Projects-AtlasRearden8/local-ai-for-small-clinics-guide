@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc 3.13" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>beginner-manual</title>
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    html {
+      color: #1a1a1a;
+      color: light-dark(#1a1a1a, #fdfdfd);
+      background-color: #fdfdfd;
+      background-color: light-dark(#fdfdfd, #1a1a1a);
+      color-scheme: light dark;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    @media print {
+      html {
+        color-scheme: light only;
+      }
+      html, body, pre, code {
+        background-color: transparent;
+      }
+      body, a, a:visited, blockquote {
+        color: black;
+      }
+      pre, code {
+        padding: 0;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a, a:visited {
+      color: inherit;
+    }
+    img {
+      max-width: 100%;
+    }
+    svg {
+      height: auto;
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid;
+      border-color: #e6e6e6;
+      border-color: light-dark(#e6e6e6, #4c4c4c);
+      color: #606060;
+      color: light-dark(#606060, #b6b6b6);
+    }
+    code {
+      white-space: pre-wrap;
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      border: none;
+      border-top: 1px solid currentColor;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid currentColor;
+      border-bottom: 1px solid currentColor;
+    }
+    th {
+      border-top: 1px solid currentColor;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    /* CSS for syntax highlighting */
+    html { -webkit-text-size-adjust: 100%; }
+    pre > code.sourceCode { white-space: pre; position: relative; }
+    pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+    pre > code.sourceCode > span:empty { height: 1.2em; }
+    .sourceCode { overflow: visible; }
+    code.sourceCode > span { color: inherit; text-decoration: inherit; }
+    div.sourceCode { margin: 1em 0; }
+    pre.sourceCode { margin: 0; }
+    @media screen {
+    div.sourceCode { overflow: auto; }
+    }
+    @media print {
+    pre > code.sourceCode { white-space: pre-wrap; }
+    pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+    }
+    pre.numberSource code
+      { counter-reset: source-line 0; }
+    pre.numberSource code > span
+      { position: relative; left: -4em; counter-increment: source-line; }
+    pre.numberSource code > span > a:first-child::before
+      { content: counter(source-line);
+        position: relative; left: -1em; text-align: right; vertical-align: baseline;
+        border: none; display: inline-block;
+        -webkit-touch-callout: none; -webkit-user-select: none;
+        -khtml-user-select: none; -moz-user-select: none;
+        -ms-user-select: none; user-select: none;
+        padding: 0 4px; width: 4em;
+        color: #aaaaaa;
+      }
+    pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa;  padding-left: 4px; }
+    div.sourceCode
+      {   }
+    @media screen {
+    pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+    }
+    code span.al { color: #ff0000; font-weight: bold; } /* Alert */
+    code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } /* Annotation */
+    code span.at { color: #7d9029; } /* Attribute */
+    code span.bn { color: #40a070; } /* BaseN */
+    code span.bu { color: #008000; } /* BuiltIn */
+    code span.cf { color: #007020; font-weight: bold; } /* ControlFlow */
+    code span.ch { color: #4070a0; } /* Char */
+    code span.cn { color: #880000; } /* Constant */
+    code span.co { color: #60a0b0; font-style: italic; } /* Comment */
+    code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } /* CommentVar */
+    code span.do { color: #ba2121; font-style: italic; } /* Documentation */
+    code span.dt { color: #902000; } /* DataType */
+    code span.dv { color: #40a070; } /* DecVal */
+    code span.er { color: #ff0000; font-weight: bold; } /* Error */
+    code span.ex { } /* Extension */
+    code span.fl { color: #40a070; } /* Float */
+    code span.fu { color: #06287e; } /* Function */
+    code span.im { color: #008000; font-weight: bold; } /* Import */
+    code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } /* Information */
+    code span.kw { color: #007020; font-weight: bold; } /* Keyword */
+    code span.op { color: #666666; } /* Operator */
+    code span.ot { color: #007020; } /* Other */
+    code span.pp { color: #bc7a00; } /* Preprocessor */
+    code span.sc { color: #4070a0; } /* SpecialChar */
+    code span.ss { color: #bb6688; } /* SpecialString */
+    code span.st { color: #4070a0; } /* String */
+    code span.va { color: #19177c; } /* Variable */
+    code span.vs { color: #4070a0; } /* VerbatimString */
+    code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warning */
+  </style>
+</head>
+<body>
+<h1 id="local-ai-for-small-clinics-beginner-manual">Local AI for Small
+Clinics: Beginner Manual</h1>
+<p>Welcome to the beginner’s guide to running local AI at your small
+clinic. This manual is designed for administrative staff, nurses, and
+small-clinic owners who need help with scheduling, documentation, and
+office tasks — without ever sending patient data to a public AI
+service.</p>
+<h2 id="chapter-1-why-go-local">Chapter 1: Why Go Local?</h2>
+<p>Small clinics face a unique problem: they need the productivity boost
+of AI, but they cannot risk sending patient information to services like
+ChatGPT or Claude. A single accidental paste of a patient name or
+diagnosis into a public prompt can result in HIPAA violations costing
+$50,000 or more per incident.</p>
+<p>This manual shows you how to run AI entirely on your own hardware.
+With Ollama and open-source LLMs, all processing stays on your clinic’s
+network. Zero data leaves the building. No API keys. No subscriptions.
+Just free, local AI that you control.</p>
+<p>After reading this manual, you will be able to: - Install Ollama on a
+Windows, macOS, or Linux computer - Pull and run open-source LLMs
+optimized for clinic work - Generate scheduling letters, note templates,
+and office memos - Maintain HIPAA compliance by design - Train your
+staff in under 30 minutes</p>
+<h2 id="chapter-2-getting-ollama-installed">Chapter 2: Getting Ollama
+Installed</h2>
+<p>Ollama makes it surprisingly simple to run large language models
+locally. Here’s how to get started on any operating system.</p>
+<h3 id="installation-by-os">Installation by OS</h3>
+<p><strong>macOS:</strong></p>
+<div class="sourceCode" id="cb1"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">brew</span> install ollama</span></code></pre></div>
+<p><strong>Windows:</strong> Download the installer from
+https://ollama.ai/download and run it. The installer adds Ollama to your
+PATH automatically.</p>
+<p><strong>Linux:</strong></p>
+<div class="sourceCode" id="cb2"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="ex">curl</span> <span class="at">-fsSL</span> https://ollama.ai/install.sh <span class="kw">|</span> <span class="fu">sh</span></span></code></pre></div>
+<h3 id="starting-ollama">Starting Ollama</h3>
+<p>After installation, start the Ollama server:</p>
+<div class="sourceCode" id="cb3"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="ex">ollama</span> serve</span></code></pre></div>
+<p>The first time you run this, Ollama will download models on demand.
+Make sure your clinic’s firewall allows local network traffic on port
+11434 (this is only for local communication between Ollama and your
+apps).</p>
+<h3 id="pulling-a-model">Pulling a Model</h3>
+<p>Ollama comes with a few models pre-configured, but you’ll want to
+pull one suited for clinic work. A good starting point:</p>
+<div class="sourceCode" id="cb4"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="ex">ollama</span> pull llama3.2</span></code></pre></div>
+<p>This model is 1 billion parameters, runs well on 8GB RAM, and handles
+everyday language tasks beautifully.</p>
+<h3 id="verifying-your-installation">Verifying Your Installation</h3>
+<div class="sourceCode" id="cb5"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="ex">ollama</span> list</span></code></pre></div>
+<p>You should see <code>llama3.2</code> listed. Test it:</p>
+<div class="sourceCode" id="cb6"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="ex">ollama</span> run llama3.2 <span class="st">&quot;Say hello in three sentences.&quot;</span></span></code></pre></div>
+<h2 id="chapter-3-generating-scheduling-letters">Chapter 3: Generating
+Scheduling Letters</h2>
+<p>One of the most common tasks at any clinic is sending scheduling
+follow-ups. Whether it’s a routine check-up reminder or a specialist
+referral, AI can draft these in seconds — entirely locally.</p>
+<h3 id="draft-a-follow-up-letter">Draft a Follow-Up Letter</h3>
+<p>Open your terminal and run:</p>
+<div class="sourceCode" id="cb7"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="ex">ollama</span> run llama3.2 <span class="op">&lt;&lt;&#39;EOF&#39;</span></span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a><span class="st">Please draft a friendly scheduling follow-up letter for a patient who had a routine check-up on January 15, 2024 and needs a follow appointment in 2 weeks. Keep it warm and professional. Use [Patient Name] and [Clinic Name] as placeholders only. No real patient data, no medical details.</span></span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a><span class="op">EOF</span></span></code></pre></div>
+<h3 id="reusing-prompt-templates">Reusing Prompt Templates</h3>
+<p>Don’t type the same prompt twice. Create a file called
+<code>scheduling-prompt.txt</code> with this content:</p>
+<pre><code>Write a friendly scheduling follow-up letter for a patient who recently had a clinic visit. Use [Patient Name] and [Clinic Name] as placeholders. No real patient data, no medical details. Keep it warm, professional, and under 200 words.</code></pre>
+<p>Then run:</p>
+<div class="sourceCode" id="cb9"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="ex">ollama</span> run llama3.2 <span class="op">&lt;</span> scheduling-prompt.txt</span></code></pre></div>
+<p>You can create template files for every common task: appointment
+reminders, cancellation notices, referral follow-ups, and more.</p>
+<h2 id="chapter-4-note-templates">Chapter 4: Note Templates</h2>
+<p>Clinical staff spend hours typing visit notes. AI can draft template
+structures in seconds, leaving the fine-tuning to you.</p>
+<h3 id="create-a-physical-exam-template">Create a Physical Exam
+Template</h3>
+<div class="sourceCode" id="cb10"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="ex">ollama</span> run llama3.2 <span class="op">&lt;&lt;&#39;EOF&#39;</span></span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a><span class="st">Create a clinical note template for a 30-minute routine physical exam. Include these sections: vital signs, review of systems, assessment, and plan. Use placeholder tags like [Patient Name], [Date], [Provider Name]. Do not include any real patient information. Format as markdown with clear headings.</span></span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a><span class="op">EOF</span></span></code></pre></div>
+<h3 id="customizing-templates">Customizing Templates</h3>
+<p>The template above will give you a structure like:</p>
+<div class="sourceCode" id="cb11"><pre
+class="sourceCode markdown"><code class="sourceCode markdown"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="fu"># Clinical Note - Physical Exam</span></span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a>**Patient:** <span class="co">[</span><span class="ot">Patient Name</span><span class="co">]</span>  </span>
+<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a>**Date:** <span class="co">[</span><span class="ot">Date</span><span class="co">]</span>  </span>
+<span id="cb11-5"><a href="#cb11-5" aria-hidden="true" tabindex="-1"></a>**Provider:** <span class="co">[</span><span class="ot">Provider Name</span><span class="co">]</span></span>
+<span id="cb11-6"><a href="#cb11-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-7"><a href="#cb11-7" aria-hidden="true" tabindex="-1"></a><span class="fu">## Vital Signs</span></span>
+<span id="cb11-8"><a href="#cb11-8" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Blood Pressure: <span class="co">[</span><span class="ot">__</span><span class="co">]</span></span>
+<span id="cb11-9"><a href="#cb11-9" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Heart Rate: <span class="co">[</span><span class="ot">__</span><span class="co">]</span></span>
+<span id="cb11-10"><a href="#cb11-10" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Temperature: <span class="co">[</span><span class="ot">__</span><span class="co">]</span></span>
+<span id="cb11-11"><a href="#cb11-11" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Respiratory Rate: <span class="co">[</span><span class="ot">__</span><span class="co">]</span></span>
+<span id="cb11-12"><a href="#cb11-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-13"><a href="#cb11-13" aria-hidden="true" tabindex="-1"></a><span class="fu">## Review of Systems</span></span>
+<span id="cb11-14"><a href="#cb11-14" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="va">[ ]</span> Cardiovascular</span>
+<span id="cb11-15"><a href="#cb11-15" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="va">[ ]</span> Respiratory</span>
+<span id="cb11-16"><a href="#cb11-16" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="va">[ ]</span> Gastrointestinal</span>
+<span id="cb11-17"><a href="#cb11-17" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="va">[ ]</span> Musculoskeletal</span>
+<span id="cb11-18"><a href="#cb11-18" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="va">[ ]</span> Neurological</span>
+<span id="cb11-19"><a href="#cb11-19" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-20"><a href="#cb11-20" aria-hidden="true" tabindex="-1"></a><span class="fu">## Assessment</span></span>
+<span id="cb11-21"><a href="#cb11-21" aria-hidden="true" tabindex="-1"></a><span class="co">[</span><span class="ot">Clinical assessment here</span><span class="co">]</span></span>
+<span id="cb11-22"><a href="#cb11-22" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-23"><a href="#cb11-23" aria-hidden="true" tabindex="-1"></a><span class="fu">## Plan</span></span>
+<span id="cb11-24"><a href="#cb11-24" aria-hidden="true" tabindex="-1"></a><span class="co">[</span><span class="ot">Treatment plan here</span><span class="co">]</span></span></code></pre></div>
+<p>Edit the placeholders and sections to match your clinic’s
+workflow.</p>
+<h2 id="chapter-5-office-tasks">Chapter 5: Office Tasks</h2>
+<p>AI is great for everyday office communication. Here are a few more
+scenarios.</p>
+<h3 id="draft-a-staff-memo">Draft a Staff Memo</h3>
+<div class="sourceCode" id="cb12"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="ex">ollama</span> run llama3.2 <span class="op">&lt;&lt;&#39;EOF&#39;</span></span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a><span class="st">Write a brief memo to clinic staff about a new scheduling procedure starting next month. Keep it professional, friendly, and under 150 words. Use [Clinic Name] as the only placeholder.</span></span>
+<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a><span class="op">EOF</span></span></code></pre></div>
+<h3 id="compose-an-email-response">Compose an Email Response</h3>
+<div class="sourceCode" id="cb13"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="ex">ollama</span> run llama3.2 <span class="op">&lt;&lt;&#39;EOF&#39;</span></span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a><span class="st">Draft a polite email response to a patient who requested an appointment on a date we&#39;re fully booked. Offer alternative dates and keep the tone helpful and appreciative. Use [Clinic Name] as the only placeholder.</span></span>
+<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a><span class="op">EOF</span></span></code></pre></div>
+<h2 id="chapter-6-privacy-and-hipaa">Chapter 6: Privacy and HIPAA</h2>
+<p>This is the most important chapter. Follow these rules every time you
+use local AI at your clinic.</p>
+<h3 id="the-golden-rule">The Golden Rule</h3>
+<p><strong>Never</strong> enter any of the following into any AI prompt
+(local or public): - Patient full name - Date of birth - Medical record
+number (MRN) - Social Security number - Diagnosis codes (ICD-10) -
+Treatment details or medication names that identify the patient - Any
+other PHI (Protected Health Information)</p>
+<h3 id="what-is-safe-to-use">What IS Safe to Use</h3>
+<p>You CAN safely use AI for these tasks with local Ollama: - Drafting
+generic templating language with <code>[Patient Name]</code>
+placeholders - Creating appointment reminder structures - Writing office
+memos about policy changes - Generating scheduling logic examples (no
+patient data) - Creating form templates with blank fields</p>
+<h3 id="your-clinics-checklist">Your Clinic’s Checklist</h3>
+<p>Before running any AI task, verify: - [ ] No real patient data is in
+the prompt - [ ] Only [Patient Name], [Date], [Clinic Name] placeholders
+are used - [ ] The Ollama server is running on your local network only -
+[ ] The model output is reviewed before sending to any patient - [ ] All
+output stays on clinic premises</p>
+<h3 id="disaster-recovery">Disaster Recovery</h3>
+<p>If someone accidentally enters data: 1. Immediately stop the Ollama
+server: <code>ollama serve</code> then Ctrl+C 2. Clear any unsaved
+output 3. Review your prompt templates and remove any that might capture
+data 4. Reset your thinking: always start with placeholders only</p>
+<h2 id="chapter-7-deploying-at-scale">Chapter 7: Deploying at Scale</h2>
+<h3 id="on-a-raspberry-pi">On a Raspberry Pi</h3>
+<p>Yes, you can run local AI on a $50 Raspberry Pi 5! Here’s what you
+need: - Raspberry Pi 5 with 8GB RAM (or 4GB for simpler models) - Power
+supply and SD card - Ollama installed (arm64 build available) - Connect
+to your clinic’s local network</p>
+<h3 id="multiple-clinic-locations">Multiple Clinic Locations</h3>
+<p>If you have multiple clinics: - Each site runs its own Ollama
+instance - No data ever crosses clinic boundaries - Share template files
+via USB or secure cloud sync (non-PHI) - Centralize template management,
+not patient data</p>
+<h3 id="hardware-recommendations">Hardware Recommendations</h3>
+<table>
+<colgroup>
+<col style="width: 23%" />
+<col style="width: 11%" />
+<col style="width: 21%" />
+<col style="width: 42%" />
+</colgroup>
+<thead>
+<tr>
+<th>Use Case</th>
+<th>RAM</th>
+<th>Storage</th>
+<th>Model Suggestion</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Light typing, prompts &lt; 200 tokens</td>
+<td>8GB</td>
+<td>10GB SSD</td>
+<td>Llama 3.2 (1B)</td>
+</tr>
+<tr>
+<td>Moderate use, multiple users</td>
+<td>16GB</td>
+<td>20GB SSD</td>
+<td>Llama 3.3 (70B Q4_K_M)</td>
+</tr>
+<tr>
+<td>Heavy, real-time patient-facing</td>
+<td>32GB+</td>
+<td>50GB+ SSD</td>
+<td>Mixtral 8x7B or Mistral Large</td>
+</tr>
+</tbody>
+</table>
+<h2 id="conclusion">Conclusion</h2>
+<p>You now have everything you need to start using local AI at your
+clinic. The key takeaways:</p>
+<ol type="1">
+<li><strong>Ollama</strong> makes running LLMs locally as easy as
+running a Docker container</li>
+<li><strong>All data stays on-premises</strong> — HIPAA compliance by
+design</li>
+<li><strong>Template-driven workflows</strong> mean you type less, say
+more</li>
+<li><strong>No ongoing costs</strong> after the initial hardware
+setup</li>
+<li><strong>30-minute training</strong> for any staff member</li>
+</ol>
+<p>Start with Chapter 2, install Ollama, pull Llama 3.2, and try the
+scheduling letter exercise in Chapter 3. Once you’re comfortable, move
+on to note templates and office tasks.</p>
+<p>Happy coding, and stay healthy — both your patients and your
+workflow!</p>
+<hr />
+<h2 id="quick-reference-commands">Quick Reference Commands</h2>
+<div class="sourceCode" id="cb14"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Install Ollama</span></span>
+<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a><span class="ex">brew</span> install ollama    <span class="co"># macOS</span></span>
+<span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a><span class="co"># Download from https://ollama.ai/download  # Windows</span></span>
+<span id="cb14-4"><a href="#cb14-4" aria-hidden="true" tabindex="-1"></a><span class="ex">curl</span> <span class="at">-fsSL</span> https://ollama.ai/install.sh <span class="kw">|</span> <span class="fu">sh</span>  <span class="co"># Linux</span></span>
+<span id="cb14-5"><a href="#cb14-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-6"><a href="#cb14-6" aria-hidden="true" tabindex="-1"></a><span class="co"># Start server</span></span>
+<span id="cb14-7"><a href="#cb14-7" aria-hidden="true" tabindex="-1"></a><span class="ex">ollama</span> serve</span>
+<span id="cb14-8"><a href="#cb14-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-9"><a href="#cb14-9" aria-hidden="true" tabindex="-1"></a><span class="co"># Pull a model</span></span>
+<span id="cb14-10"><a href="#cb14-10" aria-hidden="true" tabindex="-1"></a><span class="ex">ollama</span> pull llama3.2</span>
+<span id="cb14-11"><a href="#cb14-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-12"><a href="#cb14-12" aria-hidden="true" tabindex="-1"></a><span class="co"># List installed models</span></span>
+<span id="cb14-13"><a href="#cb14-13" aria-hidden="true" tabindex="-1"></a><span class="ex">ollama</span> list</span>
+<span id="cb14-14"><a href="#cb14-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-15"><a href="#cb14-15" aria-hidden="true" tabindex="-1"></a><span class="co"># Run an interactive prompt</span></span>
+<span id="cb14-16"><a href="#cb14-16" aria-hidden="true" tabindex="-1"></a><span class="ex">ollama</span> run llama3.2</span>
+<span id="cb14-17"><a href="#cb14-17" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-18"><a href="#cb14-18" aria-hidden="true" tabindex="-1"></a><span class="co"># Pipe a prompt from a file</span></span>
+<span id="cb14-19"><a href="#cb14-19" aria-hidden="true" tabindex="-1"></a><span class="ex">ollama</span> run llama3.2 <span class="op">&lt;</span> prompt.txt</span></code></pre></div>
+<hr />
+<p><em>This manual is brought to you by Asdale Dynamics, LLC. Copyright
+(c) 2026 Asdale Dynamics, LLC. For more resources, visit
+dylanasdale.github.io.</em></p>
+</body>
+</html>
